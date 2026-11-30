@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Studio MOVITRANSA | Generador QR</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+
+    <header>
+        <div class="logo">
+         <img
+            src="{{ url_for('static', filename='img/logo-movitransa.png') }}"
+            alt="Logo MOVITRANSA"
+>
+        </div>
+
+        <div>
+            <h1>QR PLACAS MOVITRANSA</h1>
+            <p>Generador corporativo de códigos QR</p>
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="panel">
+
+            <h2>Crear nuevo código QR</h2>
+            <p class="descripcion">
+                Convierte cualquier enlace en un código QR.
+            </p>
+
+            <form method="POST">
+
+                <label>URL del sitio web</label>
+                <input
+                    type="url"
+                    name="url"
+                    placeholder="https://www.ejemplo.com"
+                    required
+                >
+
+                <label>Nombre de la imagen</label>
+                <input
+                    type="text"
+                    name="nombre"
+                    placeholder="Placa de unidad"
+                    required
+                >
+
+                <button type="submit">
+                    ✦ Generar código QR
+                </button>
+
+            </form>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+        </section>
+
+        {% if archivo %}
+
+        <section class="resultado">
+
+            <h2>¡Tu código QR está listo!</h2>
+
+            <img
+                src="{{ url_for('static', filename='qr/' + archivo) }}"
+                alt="Código QR generado"
+            >
+
+            <p>{{ archivo }}</p>
+
+            <a
+                href="{{ url_for('descargar', nombre=archivo) }}"
+                class="descargar"
+            >
+                ↓ Descargar imagen PNG
+            </a>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <span>MOVITRANSA</span> | Transporte de Carga © 2026
+    </footer>
+
+</div>
+
+</body>
+</html>
