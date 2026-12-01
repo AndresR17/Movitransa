@@ -1,0 +1,63 @@
+.cumplimiento { max-width: 1500px; }
+.cumplimiento nav { margin-bottom: 18px; }
+.cumplimiento nav a { color: white; }
+.cumplimiento header { justify-content: flex-start; margin-bottom: 24px; }
+.cumplimiento main { gap: 16px; }
+.cumplimiento .panel { display: block; max-width: none; padding: 20px; }
+.cumplimiento .panel[hidden] { display: none; }
+.cumplimiento .controles { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; }
+.cumplimiento h2, .cumplimiento label, .cumplimiento button { margin: 0; }
+.cumplimiento button { width: auto; padding: 10px 16px; }
+.cumplimiento button:disabled { opacity: .6; cursor: default; }
+.cumplimiento select, .cumplimiento td input {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #989898;
+    border-radius: 6px;
+    background: white;
+    color: #171717;
+}
+.cumplimiento label { margin-bottom: 4px; }
+.cumplimiento .nota, #estado { margin-top: 8px; color: #454545; }
+.cumplimiento .tabla { overflow-x: auto; margin-top: 15px; }
+.cumplimiento table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.cumplimiento th { background: #831325; color: white; text-align: left; }
+.cumplimiento th, .cumplimiento td { padding: 7px; border: 1px solid #ddd; }
+.cumplimiento td input { min-width: 105px; }
+.cumplimiento input[data-campo="placa"] { text-transform: uppercase; }
+
+
+.cumplimiento .espacio-trabajo {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.cumplimiento .historial { padding: 14px; }
+.historial #nuevo { width: 100%; }
+.historial details { margin-top: 16px; }
+.historial summary { cursor: pointer; font-weight: 650; padding-block: 6px; }
+.historial ul { list-style: none; display: grid; gap: 6px; max-height: 60vh; overflow: auto; }
+.historial li { min-width: 0; }
+.historial .cuadro-guardado {
+    width: 100%;
+    background: #f4f0f0;
+    color: #292929;
+    text-align: left;
+    font-size: 13px;
+}
+.historial .cuadro-guardado:hover { transform: none; background: #fce7ec; box-shadow: none; }
+.historial .cuadro-guardado[aria-current="true"] { background: #831325; color: white; }
+.historial #sin-cuadros { color: #555; margin-top: 8px; font-size: 13px; }
+
+@media (max-width: 720px) {
+    .cumplimiento .espacio-trabajo { grid-template-columns: minmax(0, 1fr); }
+    .historial ul { max-height: 28vh; }
+}
+
+.cumplimiento .acciones-cuadro { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.cumplimiento .fechas-cuadro { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; margin-top: 16px; }
+.cumplimiento .fechas-cuadro p { padding-bottom: 8px; color: #454545; }
+.cumplimiento .fechas-cuadro input { padding: 8px; }
+.cumplimiento .boton-eliminar { color: #831325; background: white; border: 1px solid #831325; }

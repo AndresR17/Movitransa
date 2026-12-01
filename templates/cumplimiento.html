@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cuadro de cumplimiento | MOVITRANSA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cumplimiento.css') }}">
+    <script defer src="{{ url_for('static', filename='cumplimiento.js') }}"></script>
+</head>
+<body>
+<div class="contenedor cumplimiento">
+    <nav aria-label="Secciones"><a href="{{ url_for('inicio') }}">Generador QR</a></nav>
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo-movitransa.png') }}" alt="MOVITRANSA">
+        </div>
+        <h1>Cuadro de cumplimiento</h1>
+    </header>
+    <div class="espacio-trabajo">
+        <aside class="panel historial" aria-label="Historial de cumplimiento">
+            <button id="nuevo" type="button" disabled>+ Nuevo cuadro</button>
+            <details open>
+                <summary>Cuadros guardados</summary>
+                <p id="sin-cuadros">Todavía no hay cuadros guardados.</p>
+                <ul id="cuadros"></ul>
+            </details>
+        </aside>
+        <main>
+            <section class="panel" aria-label="Guardado y sugerencias">
+                <p class="nota">Los cuadros y las sugerencias se guardan en este navegador. Escribe en un campo para buscar un dato que ya usaste.</p>
+                <p id="estado" role="status"></p>
+            </section>
+            <section class="panel" id="editor" aria-labelledby="titulo-cuadro" hidden>
+                <div class="controles">
+                    <h2 id="titulo-cuadro">Cuadro de programación</h2>
+                    <div class="acciones-cuadro">
+                        <button id="eliminar" type="button" class="boton-eliminar">Eliminar cuadro</button>
+                        <button id="agregar" type="button">Agregar placa</button>
+                        <button id="exportar" type="button" data-url="{{ url_for('exportar_cumplimiento') }}">Descargar Excel</button>
+                    </div>
+                </div>
+                <div class="fechas-cuadro">
+                    <p>Elaborado el <time id="fecha-elaboracion"></time></p>
+                    <div>
+                        <label for="fecha">Fecha de programación</label>
+                        <input id="fecha" type="date" min="1900-01-01" max="9999-12-31" required>
+                    </div>
+                </div>
+                <div class="tabla" tabindex="0" role="region" aria-label="Vehículos del cuadro">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col" rowspan="2">N.º</th>
+                                <th scope="col" rowspan="2">Placa</th>
+                                <th scope="col" rowspan="2">Origen</th>
+                                <th scope="col" rowspan="2">Destino</th>
+                                <th scope="col" rowspan="2">Cliente</th>
+                                <th scope="col" rowspan="2">Oferta</th>
+                                <th scope="col" rowspan="2">Transportadora</th>
+                                <th scope="col" rowspan="2">Observaciones</th>
+                                <th scope="colgroup" colspan="3">Tráfico</th>
+                            </tr>
+                            <tr>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Cumplimiento</th>
+                                <th scope="col">Observación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="filas"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="sugerencias"></div>
+</div>
+</body>
+</html>
