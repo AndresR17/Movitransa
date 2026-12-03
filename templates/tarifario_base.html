@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Tarifario y rutas{% endblock %} | Movitransa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='tarifario.css') }}">
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+<main class="tarifario">
+    <header>
+        <div class="logo"><img src="{{ url_for('static', filename='img/logo-movitransa.png') }}" alt="Movitransa"></div>
+        <h1>{{ self.titulo() }}</h1>
+    </header>
+    {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

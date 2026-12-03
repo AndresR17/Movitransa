@@ -1,0 +1,26 @@
+.inicio { padding: 0; background: #f4f5f8; color: #21191d; }
+.inicio-marco { max-width: 1280px; margin: auto; padding: 0 clamp(16px, 4vw, 56px); }
+.inicio .inicio-barra {
+    justify-content: space-between; margin: 0; padding-block: 18px;
+    border-bottom: 1px solid #e1dce0; color: #21191d;
+}
+.inicio-marca { display: flex; align-items: center; gap: 12px; font-weight: 750; }
+.inicio-marca img { width: 50px; height: 50px; object-fit: contain; background: #fff; border-radius: 11px; padding: 4px; }
+.inicio-barra button { margin: 0; padding: 10px 14px; background: white; color: #82001c; border: 1px solid #d9c8ce; }
+.inicio .inicio-contenido { display: block; padding: clamp(28px, 6vw, 72px) 0; }
+.inicio-contenido h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.035em; margin-bottom: 25px; }
+.inicio-modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; }
+.inicio-tarjeta {
+    display: flex; flex-direction: column; align-items: start; gap: 12px; min-height: 230px;
+    padding: 24px; border: 1px solid #e2dce1; border-radius: 14px; background: white;
+    color: inherit; box-shadow: 0 4px 14px #2e15200a; text-decoration: none;
+}
+.inicio-tarjeta:is(:hover, :focus-visible) { border-color: #a11d40; box-shadow: 0 6px 18px #9314321a; }
+.inicio-icono {
+    display: grid; place-items: center; width: 48px; height: 48px;
+    border-radius: 10px; background: #fae9ee; color: #8f0022; font-size: 1.6rem; font-weight: 700;
+}
+.inicio-tarjeta h2 { font-size: 1.2rem; }
+.inicio-tarjeta p { color: #5e5660; line-height: 1.5; }
+.inicio-accion { margin-top: auto; padding-top: 9px; color: #8f0022; font-weight: 700; }
+.inicio-accion span { margin-left: 6px; }

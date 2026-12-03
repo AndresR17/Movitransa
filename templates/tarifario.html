@@ -1,0 +1,97 @@
+{% extends "tarifario_base.html" %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='tarifario.js') }}"></script>{% endblock %}
+{% block contenido %}
+<section class="panel" aria-label="Consultar rutas">
+    <nav class="barra" aria-label="Secciones">
+        <a href="{{ url_for('inicio') }}">Inicio</a>
+        {% for opcion in secciones %}
+        <a href="{{ url_for('.listar', seccion=opcion) }}"{% if opcion == seccion %} aria-current="page"{% endif %}>{{ opcion }}</a>
+        {% endfor %}
+        <a id="nueva-ruta" class="descargar nueva" href="{{ url_for('.editar', seccion=seccion, grupo=grupo) }}">Nueva ruta</a>
+        <form class="sesion" method="post" action="{{ url_for('.salir') }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button>Cerrar sesión</button>
+        </form>
+    </nav>
+    <form class="filtros" action="{{ url_for('.listar') }}" method="get">
+        <input type="hidden" name="seccion" value="{{ seccion }}">
+        <label>Buscar por nombre de ruta, SAP o ejes
+            <input name="q" value="{{ q }}" type="search" maxlength="150" placeholder="Ej. Campo Vigía">
+        </label>
+        <label>{{ 'Versión' if seccion == 'Certificaciones' else 'Cliente o división' }}
+            <select name="grupo">
+                <option value="">Todos</option>
+                {% for opcion in grupos %}
+                <option{% if opcion == grupo %} selected{% endif %}>{{ opcion }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button>Filtrar</button>
+    </form>
+    {% if not importado %}
+    <details class="importar">
+        <summary>Importar el Excel inicial</summary>
+        <form method="post" action="{{ url_for('.importar') }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <label>Archivo organizado de Movitransa
+                <input type="file" name="archivo" accept=".xlsx" required>
+            </label>
+            <button>Importar rutas y tarifas</button>
+        </form>
+    </details>
+    {% endif %}
+    <p id="conteo-tarifario" class="conteo" role="status">{{ total }} {{ 'registro' if total == 1 else 'registros' }}</p>
+    <div id="resultados-tarifario">
+    {% if rutas %}
+    <div class="tabla" role="region" aria-label="Resultados del tarifario" tabindex="0">
+        <table>
+            <thead><tr>
+                <th scope="col">Ruta</th><th scope="col">{{ 'Versión' if seccion == 'Certificaciones' else 'Cliente o división' }}</th>
+                <th scope="col">SAP</th><th scope="col">Ejes</th><th scope="col" class="numero">Km</th>
+                {% if seccion != 'Certificaciones' %}
+                <th scope="col" class="numero">Tarifa empresa</th><th scope="col" class="numero">Tarifa tercero</th>
+                {% endif %}
+                <th scope="col">Detalles</th><th scope="col">Gestión</th>
+            </tr></thead>
+            <tbody>
+            {% for item in rutas %}
+            <tr>
+                <th scope="row">{{ item.ruta }}</th><td>{{ item.grupo }}</td>
+                <td>{{ item.sap or '—' }}</td><td>{{ item.ejes or '—' }}</td>
+                <td class="numero">{{ item.km | dato_tarifario }}</td>
+                {% if seccion != 'Certificaciones' %}
+                {% for importe in (item.empresa, item.tercero) %}
+                <td class="numero{% if importe and importe.upper() != 'N/A' %} tarifa-importe{% endif %}">{{ importe | dato_tarifario(0) }}</td>
+                {% endfor %}
+                {% endif %}
+                <td>
+                    {% if item.observacion or item.detalles or item.origen %}
+                    <details>
+                        <summary>Ver detalles</summary>
+                        {% if item.observacion %}<p>{{ item.observacion }}</p>{% endif %}
+                        {% if item.detalles %}
+                        <p>{% for texto, importe in item.detalles | detalles_tarifario %}{{ texto }}{% if importe %}<strong class="tarifa-importe">{{ importe }}</strong>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+                        {% endif %}
+                        {% if item.origen %}<small>Excel · {{ item.origen }}</small>{% endif %}
+                    </details>
+                    {% else %}—{% endif %}
+                </td>
+                <td><a class="accion-editar" href="{{ url_for('.editar', ruta_id=item.id) }}" aria-label="Editar {{ item.ruta }}"><span aria-hidden="true">✎</span> Editar</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No hay rutas para esta consulta.</p>
+    {% endif %}
+    {% if paginas > 1 %}
+    <nav class="barra paginacion" aria-label="Paginación">
+        {% if pagina > 1 %}<a href="{{ url_for('.listar', seccion=seccion, grupo=grupo, q=q, pagina=pagina-1) }}">Anterior</a>{% endif %}
+        <span>Página {{ pagina }} de {{ paginas }}</span>
+        {% if pagina < paginas %}<a href="{{ url_for('.listar', seccion=seccion, grupo=grupo, q=q, pagina=pagina+1) }}">Siguiente</a>{% endif %}
+    </nav>
+    {% endif %}
+    </div>
+</section>
+{% endblock %}

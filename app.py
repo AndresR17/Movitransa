@@ -6,8 +6,10 @@ import re
 from PIL import Image
 from datetime import date
 from exportacion import COLUMNAS, crear_excel
+from tarifario import tarifario
 
 app = Flask(__name__)
+app.register_blueprint(tarifario)
 
 CARPETA_QR = os.path.join(app.static_folder, "qr")
 RUTA_LOGO = os.path.join(app.static_folder, "img", "logo-movitransa.png")
@@ -34,9 +36,14 @@ def agregar_logo(imagen, qr):
     imagen.paste(fondo, (centro, centro))
 
 
-@app.route("/", methods=["GET", "POST"])
+@app.get("/")
 def inicio():
+    return render_template("inicio.html")
 
+
+@app.post("/")
+@app.route("/qr", methods=["GET", "POST"])
+def generador_qr():
     archivo = None
     error = None
 

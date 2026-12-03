@@ -1,0 +1,44 @@
+{% extends "tarifario_base.html" %}
+{% block titulo %}{{ 'Editar ruta' if ruta_id else 'Nueva ruta' }}{% endblock %}
+{% block contenido %}
+<section class="panel edicion" aria-label="{{ self.titulo() }}">
+    <a href="{{ url_for('.listar', seccion=item.seccion, grupo=item.grupo) }}">Volver al tarifario</a>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        {% if ruta_id %}<input type="hidden" name="revision" value="{{ item.revision }}">{% endif %}
+        <label>Sección
+            <select name="seccion">
+                {% for opcion in secciones %}
+                <option{% if opcion == item.seccion %} selected{% endif %}>{{ opcion }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        {% for campo, etiqueta in campos.items() %}
+        <label>{{ etiqueta }}
+            {% if campo in ('observacion', 'detalles') %}
+            <textarea name="{{ campo }}" maxlength="{{ limite(campo) }}" rows="3">{{ item.get(campo, '') }}</textarea>
+            {% else %}
+            <input name="{{ campo }}" value="{{ item.get(campo, '') }}" maxlength="{{ limite(campo) }}"
+                {% if campo in ('ruta', 'grupo') %}required{% endif %}
+                {% if campo in ('km', 'empresa', 'tercero') %}inputmode="decimal"{% endif %}
+                {% if campo == 'ejes' %}placeholder="3S2, 3S3"{% endif %}>
+            {% endif %}
+        </label>
+        {% endfor %}
+        {% if item.origen %}<p>Excel · {{ item.origen }}</p>{% endif %}
+        <button>Guardar ruta</button>
+    </form>
+    {% if ruta_id %}
+    <details class="eliminar">
+        <summary>Eliminar ruta</summary>
+        <form method="post" action="{{ url_for('.eliminar', ruta_id=ruta_id) }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="revision" value="{{ item.revision }}">
+            <p>¿Eliminar {{ item.ruta }} del tarifario?</p>
+            <button>Confirmar eliminación</button>
+        </form>
+    </details>
+    {% endif %}
+</section>
+{% endblock %}

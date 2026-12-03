@@ -32,7 +32,7 @@
 
     <main>
         <nav aria-label="Secciones">
-            <a class="descargar" href="{{ url_for('cumplimiento') }}">Cuadro de cumplimiento</a>
+            <a class="descargar" href="{{ url_for('inicio') }}">← Inicio</a>
         </nav>
 
         <section class="panel">
@@ -42,7 +42,7 @@
                 Convierte cualquier enlace en un código QR.
             </p>
 
-            <form method="POST">
+            <form method="post" action="{{ url_for('generador_qr') }}">
 
                 <label>URL del sitio web</label>
                 <input

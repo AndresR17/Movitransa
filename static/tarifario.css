@@ -1,0 +1,49 @@
+.tarifario { max-width: 1320px; margin: auto; color: #242124; gap: 0; }
+.tarifario header { margin-bottom: 24px; }
+.tarifario .panel { max-width: none; align-items: stretch; padding: clamp(16px, 3vw, 32px); gap: 16px; }
+.tarifario .panel form { max-width: none; }
+.tarifario .edicion { max-width: 680px; }
+.tarifario a { color: #900018; font-weight: 600; text-underline-offset: 4px; }
+.tarifario .barra { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.tarifario [aria-current] { color: #23171a; text-decoration-thickness: 3px; }
+.tarifario .nueva { color: #fff; margin-left: auto; text-decoration: none; }
+.tarifario .filtros { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.tarifario label { margin: 0; }
+.tarifario input, .tarifario select, .tarifario textarea {
+    display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+    border: 1px solid #9e9398; border-radius: 8px; font: inherit; font-weight: 400;
+}
+.tarifario button { width: auto; margin: 0; padding: 11px 18px; }
+.tarifario form[method=post] { display: grid; gap: 14px; margin-top: 12px; justify-items: start; }
+.tarifario form[method=post] label { width: 100%; }
+.tarifario .tabla { overflow-x: auto; }
+.tarifario table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.tarifario th, .tarifario td { padding: 11px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #e4dce0; }
+.tarifario thead th { background: #f7f1f3; }
+.tarifario .numero { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tarifario .tarifa-importe { color: #a00022; font-weight: 750; }
+.tarifario td details p { white-space: pre-wrap; min-width: 12rem; margin: 8px 0; }
+.tarifario summary { cursor: pointer; color: #900018; }
+.tarifario .paginacion { justify-content: center; }
+.tarifario .conteo { color: #635860; }
+.tarifario .importar, .tarifario .eliminar { border-top: 1px solid #e4dce0; padding-top: 12px; }
+.tarifario:has(.acceso) { min-height: calc(100vh - 70px); justify-content: center; }
+.tarifario .acceso { max-width: 430px; padding: clamp(24px, 6vw, 42px); }
+.tarifario .acceso h2 { margin: 0; font-size: 1.55rem; }
+.tarifario .acceso form { gap: 20px; }
+.tarifario .acceso button { width: 100%; }
+.tarifario .acceso > a { text-align: center; }
+.tarifario .barra .sesion { width: auto; margin: 0; display: block; }
+.tarifario .sesion button { background: #fff; border: 1px solid #ad969d; color: #900018; }
+.tarifario .accion-editar {
+    display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+    min-height: 40px; padding: 6px 12px; border: 1px solid #d7b6bf;
+    border-radius: 8px; background: #fff6f8; text-decoration: none; white-space: nowrap;
+}
+.tarifario .accion-editar span { font-size: 1.1rem; }
+.tarifario .accion-editar:is(:hover, :focus-visible) { background: #900018; color: white; }
+@media (max-width: 680px) {
+    .tarifario .filtros { grid-template-columns: 1fr; }
+    .tarifario .filtros button { justify-self: start; }
+    .tarifario .nueva { margin-left: 0; }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movitransa | Inicio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='inicio.css') }}">
+</head>
+<body class="inicio">
+    <div class="inicio-marco">
+        <header class="inicio-barra">
+            <div class="inicio-marca">
+                <img src="{{ url_for('static', filename='img/logo-movitransa.png') }}" alt="Movitransa">
+                <span>Movitransa</span>
+            </div>
+            <form method="post" action="{{ url_for('tarifario.salir') }}">
+                <input type="hidden" name="csrf" value="{{ g.sesion_tarifario }}">
+                <button>Cerrar sesión</button>
+            </form>
+        </header>
+        <main class="inicio-contenido">
+            <h1>Módulos de operaciones</h1>
+            <nav class="inicio-modulos" aria-label="Módulos de operaciones">
+                {% for destino, icono, titulo, descripcion in (
+                    ('tarifario.listar', '⇄', 'Tarifario y rutas', 'Consulta tarifas y certificaciones, o gestiona las rutas.'),
+                    ('cumplimiento', '✓', 'Cuadro de cumplimiento', 'Registra el cumplimiento de vehículos y descarga el reporte en Excel.'),
+                    ('generador_qr', '▦', 'Generador QR', 'Crea y descarga códigos QR para placas o enlaces.')
+                ) %}
+                <a class="inicio-tarjeta" href="{{ url_for(destino) }}">
+                    <span class="inicio-icono" aria-hidden="true">{{ icono }}</span>
+                    <h2>{{ titulo }}</h2>
+                    <p>{{ descripcion }}</p>
+                    <span class="inicio-accion" aria-hidden="true">Abrir módulo <span>→</span></span>
+                </a>
+                {% endfor %}
+            </nav>
+        </main>
+    </div>
+</body>
+</html>
