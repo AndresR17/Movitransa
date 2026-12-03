@@ -4,3 +4,4 @@ qrcode[pil]
 Pillow
 gunicorn
 openpyxl>=3.1,<4
+psycopg[binary]>=3.2,<4
